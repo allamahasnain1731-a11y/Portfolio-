@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ur-Latn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hassnain | Coder in the making</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=DM+Sans:wght@400;500&display=swap">
+<style>
+:root{--bg:#0f1a2b;--panel:#17263d;--ink:#eaf0f7;--mute:#9fb0c6;--hot:#ffb703;--cool:#3ddbc4;--line:#2a3b57;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f3f6fb;--panel:#fff;--ink:#12203a;--mute:#51627d;--hot:#b36b00;--cool:#007a6b;--line:#d5deea}}
+:root[data-theme="dark"]{--bg:#0f1a2b}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "DM Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.05;margin:0}
+a{color:var(--cool)}
+nav{position:sticky;top:0;z-index:5;display:flex;gap:6px;justify-content:center;padding:12px;background:var(--bg);border-bottom:1px solid var(--line);overflow-x:auto}
+nav a{color:var(--ink);text-decoration:none;padding:8px 14px;border-radius:99px;white-space:nowrap}
+nav a:hover,nav a:focus-visible{background:var(--panel);outline:2px solid var(--cool)}
+section{max-width:860px;margin:0 auto;padding:64px 20px}
+#hero{padding-top:72px}
+#hero h1{font-size:clamp(56px,16vw,120px);font-weight:800;letter-spacing:-.03em}
+#hero h1 span{color:var(--hot)}
+.type{font-size:20px;color:var(--mute);min-height:2em;margin:18px 0 28px}
+.type b{color:var(--cool);font-weight:500}
+.btn{display:inline-block;background:var(--hot);color:#1a1200;border:0;border-radius:10px;padding:13px 22px;font:500 16px "DM Sans",sans-serif;text-decoration:none;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);margin-left:8px}
+.btn:focus-visible{outline:3px solid var(--cool);outline-offset:2px}
+h2{font-size:clamp(32px,8vw,48px);margin-bottom:24px}
+.skills{display:grid;gap:18px}
+.skill{display:grid;grid-template-columns:1fr auto;gap:6px 12px}
+.bar{grid-column:1/-1;height:10px;border-radius:6px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--cool);border-radius:6px;transition:width 1.2s ease}
+.grid{display:grid;gap:16px}
+@media(min-width:700px){.grid{grid-template-columns:1fr 1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}
+.card h3{font-size:24px;margin-bottom:8px}
+.card p{margin:0 0 14px;color:var(--mute)}
+input{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:16px "DM Sans",sans-serif;margin-bottom:10px}
+.out{min-height:1.6em;color:var(--hot);font-weight:500}
+.big{font-family:"Bricolage Grotesque",sans-serif;font-size:56px;font-weight:800;margin:4px 0 10px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.row .btn{padding:10px 16px}
+.legal{border-left:4px solid var(--hot);padding:4px 0 4px 16px;color:var(--mute)}
+footer{text-align:center;padding:40px 20px;color:var(--mute);border-top:1px solid var(--line)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<nav>
+  <a href="#hero">Ghar</a><a href="#seekha">Seekha</a><a href="#kaam">Mera kaam</a><a href="#rabta">Rabta</a>
+</nav>
+
+<section id="hero">
+  <h1>Hass<span>nain</span></h1>
+  <p class="type" id="type" aria-live="polite"></p>
+  <a class="btn" href="#kaam">Mera kaam dekho</a><a class="btn ghost" href="#rabta">Baat karo</a>
+</section>
+
+<section id="seekha">
+  <h2>Ab tak kya seekha</h2>
+  <div class="skills" id="skills"></div>
+  <p class="legal" style="margin-top:28px">Cyber security main sirf apne systems aur ijazat wale platforms par practice karta hoon.</p>
+</section>
+
+<section id="kaam">
+  <h2>Mere banaye hue kaam</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Andaza lagao</h3>
+      <p>Main ne 1 se 20 ke beech number socha hai.</p>
+      <input id="g" type="number" inputmode="numeric" placeholder="Apna andaza">
+      <div class="row"><button class="btn" id="gb">Check karo</button><button class="btn ghost" id="gr" style="margin:0">Naya khel</button></div>
+      <p class="out" id="go"></p>
+    </div>
+    <div class="card">
+      <h3>Counter</h3>
+      <p>Python ke baad pehla JavaScript project.</p>
+      <div class="big" id="n">0</div>
+      <div class="row"><button class="btn" data-k="1">+1</button><button class="btn" data-k="10">+10</button><button class="btn" data-k="-1">-1</button><button class="btn ghost" data-k="0" style="margin:0">Reset</button></div>
+    </div>
+    <div class="card">
+      <h3>Salam machine</h3>
+      <p>Naam likho, jawab milega.</p>
+      <input id="nm" placeholder="Aap ka naam">
+      <button class="btn" id="sb">Salam karo</button>
+      <p class="out" id="so"></p>
+    </div>
+    <div class="card">
+      <h3>Python projects</h3>
+      <p>Calculator, to-do list, number guess game aur file mein data save karne wali app. Sab Termux mein phone par likhi.</p>
+    </div>       <div class="card">
+        <h3>Landing page (sample)</h3>
+        <p>Ek plumber ke liye responsive business website: services, booking form, aur mobile par call button. Ye sample design hai, asli client ka kaam nahi.</p>
+        <a class="btn" href="https://claude.ai/artifact/GL3kHZBrEdnqmn21BsfvNH" target="_blank" rel="noopener">Demo dekho</a>
+    </div>      <div class="card">
+      <h3>To-do list</h3>
+      <p>Kaam add karo, tick karo, aur delete karo. Ye ek simple JavaScript app hai.</p>
+      <a class="btn" href="https://claude.ai/artifact/1ssHvyYXbSfw4YUoMt959L" target="_blank" rel="noopener">Demo dekho</a>
+    </div>     <div class="card">
+      <h3>Python automation</h3>
+      <p>Python script jo CSV sales data se report banati hai aur Excel (.xlsx) file bana deti hai. Sab Termux mein phone par likha.</p>
+    </div>
+  </div>
+</section>
+
+<section id="rabta">
+  <h2>Rabta</h2>
+  <p>Yeh website mere phone par likhi gayi hai, aur main roz kuch naya seekh raha hoon. Mashwara ya sawal ho to GitHub par milo.</p>
+  <a class="btn" href="https://github.com/allamahasnain1731-a11y">GitHub par jao</a>
+</section>
+
+<footer>Phone se banai gayi, Termux mein. Hassnain</footer>
+
+<script>
+(function(){
+  var lines=["Main Python seekh raha hoon.","Main websites bana raha hoon.","Main har roz thora aur behtar ho raha hoon."];
+  var t=document.getElementById("type"),li=0,ci=0,del=false;
+  var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function tick(){
+    var s=lines[li];
+    if(reduce){t.textContent=s;li=(li+1)%lines.length;setTimeout(tick,2600);return}
+    t.textContent=s.slice(0,ci);
+    if(!del&&ci<s.length){ci++;setTimeout(tick,55)}
+    else if(!del){del=true;setTimeout(tick,1500)}
+    else if(ci>0){ci--;setTimeout(tick,25)}
+    else{del=false;li=(li+1)%lines.length;setTimeout(tick,300)}
+  }
+  tick();
+
+  var sk=[["Python",75],["HTML aur CSS",70],["JavaScript",45],["Git aur GitHub",35],["Cyber security (basics)",15]];
+  var box=document.getElementById("skills");
+  sk.forEach(function(x){
+    var d=document.createElement("div");d.className="skill";
+    d.innerHTML="<span>"+x[0]+"</span><span>"+x[1]+"%</span><div class='bar'><i data-w='"+x[1]+"'></i></div>";
+    box.appendChild(d);
+  });
+  var io=new IntersectionObserver(function(e){e.forEach(function(en){
+    if(en.isIntersecting){en.target.querySelectorAll("i").forEach(function(i){i.style.width=i.dataset.w+"%"});io.unobserve(en.target)}
+  })},{threshold:.3});
+  io.observe(box);
+
+  var num=Math.floor(Math.random()*20)+1,tries=0,go=document.getElementById("go");
+  document.getElementById("gb").onclick=function(){
+    var v=parseInt(document.getElementById("g").value,10);
+    if(isNaN(v)){go.textContent="Pehle number likho.";return}
+    tries++;
+    if(v<num)go.textContent="Bara number likho.";
+    else if(v>num)go.textContent="Chhota number likho.";
+    else go.textContent="Shabash! "+tries+" koshish mein mil gaya.";
+  };
+  document.getElementById("gr").onclick=function(){num=Math.floor(Math.random()*20)+1;tries=0;go.textContent="Naya number soch liya.";document.getElementById("g").value=""};
+
+  var n=0,nEl=document.getElementById("n");
+  document.querySelectorAll("[data-k]").forEach(function(b){b.onclick=function(){
+    var k=parseInt(b.dataset.k,10);n=k===0?0:n+k;nEl.textContent=n}});
+
+  document.getElementById("sb").onclick=function(){
+    var v=document.getElementById("nm").value.trim();
+    document.getElementById("so").textContent=v?"Salam "+v+"! Khush aamdeed.":"Pehle naam likho.";
+  };
+})();
+</script>
+</body>
+</html>
